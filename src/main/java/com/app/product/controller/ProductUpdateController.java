@@ -18,7 +18,7 @@ public class ProductUpdateController implements Action {
 		ProductDAO productDAO = new ProductDAO();
 		
 		Long id = Long.parseLong(req.getParameter("id"));
-		req.setAttribute("product", productDAO.selectOne(id));
+		req.setAttribute("product", productDAO.select(id));
 		
 		result.setPath("/product/update.jsp");
 		

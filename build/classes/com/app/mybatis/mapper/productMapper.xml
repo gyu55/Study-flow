@@ -26,4 +26,20 @@
 		SET PRODUCT_NAME = #{productName}, PRODUCT_PRICE = #{productPrice}, PRODUCT_STOCK = #{productStock}
 		WHERE ID = #{id}
 	</update>
+	
+	<update id="updateStock" parameterType="Long">
+		UPDATE TBL_PRODUCT
+		SET PRODUCT_STOCK = PRODUCT_STOCK - (
+		    SELECT ORDER_COUNT
+		    FROM TBL_ORDER 
+		    WHERE ID = #{id}
+		)
+		WHERE ID = (
+		    SELECT PRODUCT_ID 
+		    FROM TBL_ORDER 
+		    WHERE ID = #{id}
+		)
+	</update>
+	
+	
 </mapper>

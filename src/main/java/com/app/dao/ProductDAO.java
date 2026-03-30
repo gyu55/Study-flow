@@ -21,6 +21,10 @@ public class ProductDAO {
 		sqlSession.insert("product.insert", productVO);
 	}
 	
+	public void update(Long orderId) {
+	    sqlSession.update("product.updateStock", orderId);
+	}
+	
 //	상품 전체 조회
 	public List<ProductVO> findAll() {
 		return sqlSession.selectList("product.selectAll");

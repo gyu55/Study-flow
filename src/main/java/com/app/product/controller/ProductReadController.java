@@ -20,7 +20,7 @@ public class ProductReadController implements Action {
 		ProductDAO productDAO = new ProductDAO();
 	      
 	    Long id = Long.parseLong(req.getParameter("id"));
-	    Optional<ProductVO> foundProduct = productDAO.selectOne(id);
+	    Optional<ProductVO> foundProduct = productDAO.select(id);
 	
 	    req.setAttribute("product", foundProduct);
 	    return result;
